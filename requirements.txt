@@ -1,0 +1,17 @@
+# OdiaSLM dependencies.
+#
+# Phase 0 only needs torch (the model) and tokenizers (the production 16k BPE
+# trainer, per PRD §4.3). Everything else -- datasets/datatrove, TRL, PEFT,
+# wandb -- arrives in the phase that first needs it, so the Phase 0 install
+# stays small and fast on the Mac.
+
+torch>=2.6
+tokenizers>=0.21
+
+# torch's tensor<->array interop expects NumPy; without it torch warns on
+# import and .numpy() fails.
+numpy>=2.0
+
+# Test runner. Not a model dependency, but TDD is the working agreement
+# (CLAUDE.md), so it ships from day one.
+pytest>=8.0

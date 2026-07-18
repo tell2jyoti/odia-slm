@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OdiaSLM — Product Requirements Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#F4EFE2; --paper:#FBF8F0; --ink:#1C1712; --sub:#5A4E3C;
+  --sindoor:#B23A1C; --turmeric:#C8891B; --indigo:#2E4356;
+  --rule:#D8C9A4; --rule-soft:#E7DCC2; --head:#B23A1C; --zebra:#F2EBDA;
+  --good:#3E6B3A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--leaf);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.od{font-family:'Noto Sans Oriya',serif}
+
+/* layout: sticky TOC sidebar + paper column */
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;gap:0}
+nav.toc{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:38px 22px 38px 30px;border-right:1px solid var(--rule);
+  font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--leaf);
+}
+nav .brand{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:2px;letter-spacing:-.01em}
+nav .brand .od{color:var(--sindoor);font-size:15px}
+nav .tag{color:var(--sindoor);letter-spacing:.12em;font-size:10px;margin-bottom:26px;display:block}
+nav a{display:block;color:var(--sub);text-decoration:none;padding:4px 0;border-left:2px solid transparent;padding-left:12px;margin-left:-12px;transition:color .15s,border-color .15s}
+nav a:hover{color:var(--ink)}
+nav a.sub{padding-left:26px;font-size:11px;color:#8a7c64}
+nav a.active{color:var(--sindoor);border-left-color:var(--sindoor)}
+nav a.h1link{margin-top:12px;font-weight:500;color:var(--ink)}
+
+main{background:var(--paper);padding:60px clamp(24px,5vw,72px) 90px;min-height:100vh;box-shadow:-1px 0 0 var(--rule-soft)}
+.doc{max-width:760px}
+
+/* cover band */
+.cover{border-bottom:2px solid var(--ink);padding-bottom:38px;margin-bottom:14px}
+.cover h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.02em}
+.cover .odttl{font-family:'Noto Sans Oriya',serif;font-size:30px;color:var(--sindoor);margin:6px 0 14px}
+.cover .lede{font-size:20px;font-style:italic;color:var(--sub);max-width:560px}
+.cover .band{display:inline-block;margin:26px 0 22px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.24em;color:var(--sindoor);border-top:1.5px solid var(--sindoor);border-bottom:1.5px solid var(--sindoor);padding:9px 0}
+.cover .meta{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--sub);line-height:1.9}
+.cover .meta b{color:var(--ink);font-weight:500}
+
+h2.sec{font-family:'Fraunces',serif;font-weight:700;font-size:29px;letter-spacing:-.01em;margin:52px 0 8px;padding-bottom:8px;border-bottom:2px solid var(--sindoor);scroll-margin-top:20px}
+h2.sec .n{color:var(--sindoor)}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--indigo);margin:28px 0 8px;scroll-margin-top:20px}
+h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sindoor);margin:20px 0 6px}
+p{margin:0 0 14px;max-width:70ch}
+.sub{color:var(--sub)}
+strong{font-weight:600}
+em{color:var(--sub)}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#fff;background:var(--sindoor);padding:2px 9px;border-radius:20px;vertical-align:middle}
+
+ul,ol{margin:0 0 16px;padding-left:0;list-style:none}
+li{position:relative;padding-left:24px;margin-bottom:7px;max-width:70ch}
+ul li::before{content:"";position:absolute;left:6px;top:11px;width:6px;height:6px;background:var(--turmeric);border-radius:50%}
+ol{counter-reset:st}
+ol li{padding-left:30px}
+ol li::before{counter-increment:st;content:counter(st) ".";position:absolute;left:2px;top:0;font-family:'Fraunces',serif;font-weight:700;color:var(--sindoor);font-size:15px}
+
+table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:14.5px;font-family:'Newsreader',serif}
+thead th{background:var(--head);color:#fff;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:9px 12px;font-weight:500;vertical-align:bottom}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:nth-child(even){background:var(--zebra)}
+td.k{font-weight:600}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px}
+
+/* phase card */
+.phase{border:1px solid var(--rule);border-radius:12px;background:var(--leaf);padding:24px 26px;margin:22px 0}
+.phase>h3{margin-top:0;color:var(--ink);font-size:23px;display:flex;align-items:baseline;gap:12px}
+.phase>h3 .ph{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--sindoor);text-transform:uppercase}
+.goal{font-style:italic;color:var(--indigo);border-left:3px solid var(--turmeric);padding:2px 0 2px 14px;margin:2px 0 6px}
+.exit li::before{content:"\2610";color:var(--sindoor);background:none;font-size:15px;top:1px;left:2px}
+.exit li{padding-left:26px}
+.risk{font-size:14px;color:var(--sub);background:rgba(200,137,27,.09);border-radius:0 6px 6px 0;border-left:3px solid var(--turmeric);padding:10px 14px;margin-top:8px}
+.artifact{font-size:14.5px}
+.artifact .pin{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sindoor)}
+
+.note{border-left:3px solid var(--indigo);background:rgba(46,67,86,.06);padding:12px 16px;margin:18px 0;font-size:15px;border-radius:0 6px 6px 0}
+
+.printbtn{position:fixed;bottom:22px;right:22px;font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--ink);color:var(--leaf);border:none;padding:10px 16px;border-radius:24px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:30}
+.printbtn:hover{background:var(--sindoor)}
+
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--rule);font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--sub)}
+
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  nav.toc{display:none}
+  main{box-shadow:none}
+}
+@media print{
+  nav.toc,.printbtn{display:none}
+  body{background:#fff}
+  main{box-shadow:none;padding:0}
+  .phase{break-inside:avoid}
+  h2.sec{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="toc" id="toc">
+  <div class="brand">OdiaSLM <span class="od">ଓଡ଼ିଆ</span></div>
+  <span class="tag">PRD · v1.0</span>
+  <a href="#s1" class="h1link">1 · Overview</a>
+  <a href="#s2" class="h1link">2 · Users &amp; Metrics</a>
+  <a href="#s3" class="h1link">3 · Architecture</a>
+  <a href="#s4" class="h1link">4 · Tech Stack</a>
+  <a href="#s5" class="h1link">5 · Phased Plan</a>
+  <a href="#p0" class="sub">Phase 0 · Foundation</a>
+  <a href="#p1" class="sub">Phase 1 · Base model</a>
+  <a href="#p2" class="sub">Phase 2 · Instruct</a>
+  <a href="#p3" class="sub">Phase 3 · Ship it</a>
+  <a href="#p4" class="sub">Phase 4 · Optional</a>
+  <a href="#s6" class="h1link">6 · Governing Rules</a>
+  <a href="#s7" class="h1link">7 · Open Questions</a>
+</nav>
+
+<main>
+<div class="doc">
+
+<div class="cover">
+  <h1>OdiaSLM</h1>
+  <div class="odttl">ଓଡ଼ିଆ</div>
+  <p class="lede">A 100M-parameter language model, built from scratch for Odia.</p>
+  <div class="band">PRODUCT REQUIREMENTS DOCUMENT</div>
+  <div class="meta">
+    Author&nbsp;&nbsp;<b>Jyoti Ranjan Panda</b><br>
+    Status&nbsp;&nbsp;<b>Draft v1.0</b> · Type&nbsp;&nbsp;<b>Personal / portfolio project</b><br>
+    Public home&nbsp;&nbsp;<b>github.com/tell2jyoti/odia-slm</b> · <b>jyotiranjan.dev</b>
+  </div>
+</div>
+
+<!-- 1 -->
+<h2 class="sec" id="s1"><span class="n">1.</span> Overview</h2>
+
+<h3>1.1 Summary</h3>
+<p>OdiaSLM is a small language model (SLM) for the Odia language, designed and trained end to end rather than fine-tuned from an existing base. The core model, tokenizer, and training loop are written from scratch in PyTorch; production tooling — data pipeline, alignment, serving — is handled with established open-source libraries. The project has two co-primary aims: it is a <strong>learning vehicle</strong> for building an SLM from first principles, and it must produce a <strong>community-usable Odia base model</strong> — openly licensed weights and tokenizer that anyone can download, fine-tune, and experiment on. The finished artifact is a fully open, reproducible, documented Odia base model (with an instruct variant) plus a public inference demo anyone can use.</p>
+
+<h3>1.2 Problem statement</h3>
+<p>Odia is spoken by roughly 40 million people yet is severely underrepresented in web-scale training corpora. The consequence is visible before a single transformer layer runs: frontier tokenizers, trained largely on English, fragment Odia words into many sub-word or byte pieces. A word such as <span class="od">ଓଡ଼ିଶା</span> can expand to 8–12 tokens against 1–2 for its Latin-script equivalent, inflating latency, context consumption, and API cost for every downstream Odia task. Owning the tokenizer and the model removes this penalty entirely.</p>
+
+<h3>1.3 Goals</h3>
+<ul>
+  <li><strong>Learning</strong> — understand how an SLM works by building every core component (architecture, tokenizer, training loop) from first principles.</li>
+  <li><strong>Community base model</strong> — release openly licensed weights and tokenizer that the Odia / Indic NLP community can download, fine-tune, and experiment on. The base model is a <em>usable starting point for fine-tuning</em>, not just a demo.</li>
+  <li><strong>Portfolio</strong> — produce a flagship public project (GitHub repo, project page on jyotiranjan.dev, and a short LinkedIn series) that demonstrates end-to-end ownership, not API wiring.</li>
+  <li><strong>Utility</strong> — ship a live, no-login inference demo so anyone can test the model in the browser.</li>
+  <li><strong>Reproducibility</strong> — document the full pipeline so a reader can retrain the model for roughly the cost of a restaurant meal.</li>
+</ul>
+
+<h3>1.4 Non-goals</h3>
+<ul>
+  <li>Not a state-of-the-art claim. A 100M model will not beat AI4Bharat's larger IndicLLMs; positioning is educational and low-resource-language contribution, not leaderboard rank.</li>
+  <li>Not a research thesis. This is a portfolio project — no formal ablation matrix or paper required (may be revisited later).</li>
+  <li>Not multilingual, not multimodal, not beyond ~150M parameters.</li>
+  <li>No distributed training (DeepSpeed/FSDP): unnecessary at this scale, and it complicates the reproducibility story.</li>
+</ul>
+
+<!-- 2 -->
+<h2 class="sec" id="s2"><span class="n">2.</span> Target Users &amp; Success Metrics</h2>
+
+<h3>2.1 Who this is for</h3>
+<ul>
+  <li><strong>Primary (author)</strong> — the author, as a learning vehicle and portfolio centerpiece.</li>
+  <li><strong>Primary (community)</strong> — the Odia / Indic NLP community: developers and researchers who want an openly licensed Odia base model and tokenizer to fine-tune, test, and experiment on. Enabling their work is a stated deliverable, not a side effect.</li>
+  <li><strong>Secondary</strong> — technical peers and hiring managers evaluating depth of ML engineering skill.</li>
+</ul>
+
+<h3>2.2 Success metrics</h3>
+<table>
+  <thead><tr><th style="width:20%">Dimension</th><th style="width:34%">Metric</th><th style="width:46%">Target</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Learning</td><td>Core components authored from scratch</td><td>Model + tokenizer + training loop, no black boxes</td></tr>
+    <tr><td class="k">Model</td><td>Base-model training loss</td><td>Falls and flattens; qualitatively coherent Odia output</td></tr>
+    <tr><td class="k">Reusability</td><td>Base model as a fine-tuning starting point</td><td>Produces recognizable Odia; a downstream fine-tune trains successfully on it</td></tr>
+    <tr><td class="k">Availability</td><td>Community release <span class="pill">success = availability</span></td><td>Weights + tokenizer on HF Hub, openly licensed, with a model card and load example — downloadable by anyone. (Adoption is a lagging outcome, out of scope as a metric.)</td></tr>
+    <tr><td class="k">Licensing</td><td>Model + data licenses stated</td><td>Permissive model license (Apache-2.0 / MIT); corpus licenses documented</td></tr>
+    <tr><td class="k">Tokenizer</td><td>Fertility vs GPT-4 tokenizer on Odia</td><td>≥ 2× fewer tokens per word <span class="pill">headline metric</span></td></tr>
+    <tr><td class="k">Reach</td><td>Public inference demo</td><td>Live, no-login, zero standing cost</td></tr>
+    <tr><td class="k">Reproducibility</td><td>Cost to retrain from README</td><td>≤ ~$20 GPU spend, single GPU</td></tr>
+    <tr><td class="k">Portfolio</td><td>Public artifacts</td><td>Repo + project page + 3–4 LinkedIn posts</td></tr>
+  </tbody>
+</table>
+
+<!-- 3 -->
+<h2 class="sec" id="s3"><span class="n">3.</span> Technical Architecture</h2>
+
+<h3>3.1 Model design</h3>
+<p>OdiaSLM is a decoder-only transformer following the modern LLaMA / Mistral lineage — deliberately, so that skills and code transfer to industry-standard models. Every design choice below is the current production convention, not the 2017 original.</p>
+<table>
+  <thead><tr><th style="width:22%">Component</th><th style="width:30%">Choice</th><th style="width:48%">Rationale</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Normalization</td><td>RMSNorm, pre-norm</td><td>Cheaper than LayerNorm; pre-norm gives a clean gradient highway for stable deep training</td></tr>
+    <tr><td class="k">Positional encoding</td><td>RoPE (rotary)</td><td>Encodes relative position; extrapolates and supports context extension</td></tr>
+    <tr><td class="k">Attention</td><td>Grouped-query (GQA) — 12 Q / 4 KV heads</td><td>Near-MHA quality at 3× smaller KV cache and fewer parameters</td></tr>
+    <tr><td class="k">Feed-forward</td><td>SwiGLU</td><td>Gated activation; small consistent quality gain over a vanilla MLP</td></tr>
+    <tr><td class="k">Output head</td><td>Tied with embedding table</td><td>Saves ~12M parameters at this vocab size</td></tr>
+    <tr><td class="k">Biases</td><td>None</td><td>Modern convention; negligible quality cost</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Reference configuration <span style="font-size:13px;color:var(--sindoor);font-family:'IBM Plex Mono',monospace">(FROZEN)</span></h3>
+<table>
+  <thead><tr><th>Hyperparameter</th><th>Value</th><th>Hyperparameter</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Vocab size</td><td class="mono">16,000</td><td class="k">Layers</td><td class="mono">12</td></tr>
+    <tr><td class="k">Model dim (d_model)</td><td class="mono">768</td><td class="k">Query heads</td><td class="mono">12</td></tr>
+    <tr><td class="k">FFN hidden (d_ff)</td><td class="mono">2,048</td><td class="k">KV heads (GQA)</td><td class="mono">4</td></tr>
+    <tr><td class="k">Head dim</td><td class="mono">64</td><td class="k">Context length</td><td class="mono">1,024</td></tr>
+    <tr><td class="k">Total parameters</td><td class="mono">~100M</td><td class="k">Precision (train)</td><td class="mono">bf16 + fp32 master</td></tr>
+  </tbody>
+</table>
+<div class="note"><strong>Note on vocab.</strong> 16k (vs the 32k in the Module 1 draft) halves the embedding table and is well-sized for a single language, keeping parameters in the layers rather than the lookup table.</div>
+
+<h3>3.3 System / data-flow architecture</h3>
+<p>The pipeline is linear and mirrors how production SLMs are built:</p>
+<ol>
+  <li>Raw corpus — Odia Wikipedia + AI4Bharat Sangraha (verified Odia).</li>
+  <li>Clean &amp; dedup — NFC normalization, Odia-fraction filter, exact-hash dedup.</li>
+  <li>Tokenizer — 16k BPE trained on the cleaned corpus; corpus encoded to token shards.</li>
+  <li>Pretraining — next-token prediction, cross-entropy, AdamW; produces the base model.</li>
+  <li>SFT (Phase 2) — instruction tuning on an Odia instruction set; produces the instruct model.</li>
+  <li>Evaluation — held-out perplexity + hand-graded prompt set.</li>
+  <li>Serving — quantize (GGUF/Q4), wrap in a Gradio app, deploy to a public Space.</li>
+</ol>
+
+<!-- 4 -->
+<h2 class="sec" id="s4"><span class="n">4.</span> Technology Stack &amp; Build Strategy</h2>
+
+<h3>4.1 The build-vs-buy principle</h3>
+<p><strong>Write from scratch where the learning and the story live; use libraries where the work is plumbing.</strong> A fully from-scratch stack never ships; a fully library-based stack teaches nothing. The split below is what makes both the learning and the portfolio narrative credible.</p>
+
+<h4>4.2 Written from scratch — the core</h4>
+<table>
+  <thead><tr><th style="width:34%">Component</th><th style="width:66%">Why from scratch</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Model architecture (PyTorch)</td><td>The heart of the learning; already delivered and parameter-verified</td></tr>
+    <tr><td class="k">BPE tokenizer (teaching version)</td><td>A ~150-line hand-written BPE to understand the algorithm, alongside the production one</td></tr>
+    <tr><td class="k">Pretraining loop (PyTorch)</td><td>Cross-entropy, AdamW, cosine schedule, grad accumulation, checkpointing — the most instructive and blog-worthy part; no framework needed at 100M</td></tr>
+    <tr><td class="k">DPO loss (if Phase 4)</td><td>~15 lines of math, worth implementing once for understanding</td></tr>
+  </tbody>
+</table>
+
+<h4>4.3 Established libraries — the plumbing</h4>
+<table>
+  <thead><tr><th style="width:24%">Layer</th><th style="width:30%">Library / tool</th><th style="width:46%">Role</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Core framework</td><td class="mono">PyTorch</td><td>Tensors, autograd, training</td></tr>
+    <tr><td class="k">Tokenizer (production)</td><td class="mono">HF tokenizers</td><td>Fast Rust BPE trainer for the real 16k tokenizer</td></tr>
+    <tr><td class="k">Data</td><td class="mono">HF datasets, datatrove</td><td>Corpus download, streaming, MinHash/exact dedup</td></tr>
+    <tr><td class="k">SFT + LoRA</td><td class="mono">TRL, PEFT</td><td>Instruction tuning and parameter-efficient adaptation</td></tr>
+    <tr><td class="k">Experiment tracking</td><td class="mono">Weights &amp; Biases</td><td>Loss curves, config logging; public report = content</td></tr>
+    <tr><td class="k">Quantization / local</td><td class="mono">llama.cpp (GGUF, Q4)</td><td>Laptop-runnable build</td></tr>
+    <tr><td class="k">Demo</td><td class="mono">Gradio on HF Spaces</td><td>Free, no-login public inference</td></tr>
+    <tr><td class="k">Compute</td><td class="mono">RunPod (rented A100)</td><td>Pretraining and SFT runs, ~$10–20 total</td></tr>
+    <tr><td class="k">Local dev</td><td class="mono">MacBook, 24GB, MPS</td><td>Build + smoke-test before shipping to RunPod</td></tr>
+  </tbody>
+</table>
+<div class="note"><strong>Local-to-cloud workflow.</strong> Code is written device-agnostic (cuda / mps / cpu auto-detect). The Mac runs the tokenizer and a tiny-config smoke run (2 layers, ~1k steps) to prove the loss descends and nothing crashes; the full-config run happens on a rented A100. bf16 is enabled only on CUDA, since MPS bf16 support is uneven — this avoids the classic "worked on my Mac, broke on the GPU" failure.</div>
+
+<!-- 5 -->
+<h2 class="sec" id="s5"><span class="n">5.</span> Phased Delivery Plan</h2>
+<p>Phases are scoped by deliverable, not calendar. Each phase ends with a public artifact — shipping when done, not when perfect.</p>
+
+<div class="phase" id="p0">
+  <h3><span class="ph">Phase 0</span> Foundation</h3>
+  <p class="goal">Goal — understand and own the architecture; freeze the config.</p>
+  <h4>What gets built</h4>
+  <ul>
+    <li>Model file (<span class="mono">odiaslm.py</span>) — delivered, verified at ~100M parameters.</li>
+    <li>Frozen reference config (§3.2) — stop tuning it.</li>
+    <li>Public repo skeleton with an honest README stating what the project is.</li>
+  </ul>
+  <h4>Key components / libraries</h4>
+  <p class="sub">PyTorch (model), Git/GitHub (repo).</p>
+  <h4>Exit criteria</h4>
+  <ul class="exit"><li>Model file public in the repo with README; config frozen; forward pass runs and reports the parameter count.</li></ul>
+  <h4>Public artifact</h4>
+  <p class="artifact"><span class="pin">▸</span> GitHub repo goes public now — empty-ish and honest, not at the end.</p>
+  <div class="risk"><strong>Risk:</strong> config-fiddling as a way to avoid shipping. <strong>Mitigation:</strong> freeze §3.2 and treat further changes as out of scope for v1.</div>
+</div>
+
+<div class="phase" id="p1">
+  <h3><span class="ph">Phase 1</span> The base model</h3>
+  <p class="goal">Goal — a model that has genuinely learned Odia, trained by the author from scratch.</p>
+  <h4>What gets built</h4>
+  <ul>
+    <li>Corpus: Odia Wikipedia + Sangraha (verified), cleaned, NFC-normalized, exact-deduplicated.</li>
+    <li>Tokenizer: 16k BPE (SentencePiece-style, byte fallback, conjunct-safe); fertility measured vs GPT-4 tokenizer.</li>
+    <li>Training loop: cross-entropy, AdamW, cosine schedule + warmup, grad accumulation, checkpointing, W&amp;B logging.</li>
+    <li>Two runs: local tiny-config smoke run, then the real run on one rented A100 (~$10–20).</li>
+  </ul>
+  <h4>Key components / libraries</h4>
+  <p class="sub">From scratch: training loop. Libraries: HF tokenizers, datasets/datatrove, W&amp;B, PyTorch, RunPod.</p>
+  <h4>Exit criteria</h4>
+  <ul class="exit">
+    <li>Loss curve falls and flattens.</li>
+    <li>Model completes an Odia prompt with recognizable Odia words and roughly plausible grammar.</li>
+    <li>Weights + tokenizer pushed to HuggingFace Hub.</li>
+    <li>README contains a "reproduce for ~$15" section.</li>
+  </ul>
+  <h4>Public artifact</h4>
+  <p class="artifact"><span class="pin">▸</span> Post 1 (the tokenizer problem — why frontier models are bad at Odia) + Post 2 (training story, loss curve, cost).</p>
+  <div class="risk"><strong>Risk:</strong> corpus too small after dedup (&lt; ~50M tokens → babble). <strong>Mitigation:</strong> count tokens <em>before</em> renting the GPU; if thin, drop to ~50M parameters rather than train 100M on too little data.</div>
+</div>
+
+<div class="phase" id="p2">
+  <h3><span class="ph">Phase 2</span> The instruct model</h3>
+  <p class="goal">Goal — turn the text-completer into something a person can talk to; the qualitative leap from v0.1 to v0.2.</p>
+  <h4>What gets built</h4>
+  <ul>
+    <li>Instruction dataset: translated Alpaca/Dolly subset + harvested/synthesized Odia QA (~5–20k examples).</li>
+    <li>Chat template: system/user/assistant markers, EOS handling, loss masked to assistant tokens only.</li>
+    <li>SFT run: TRL or the Phase-1 loop reused (~1 hour on the same A100).</li>
+    <li>LoRA variant: full-FT vs LoRA comparison at this scale.</li>
+  </ul>
+  <h4>Key components / libraries</h4>
+  <p class="sub">Libraries: TRL, PEFT, HF datasets. From scratch: optional reuse of the Phase-1 loop for SFT.</p>
+  <h4>Exit criteria</h4>
+  <ul class="exit">
+    <li>Model answers a direct Odia question with an answer, not a continuation.</li>
+    <li>Instruct weights published alongside the base model.</li>
+    <li>Full-FT vs LoRA numbers recorded.</li>
+  </ul>
+  <h4>Public artifact</h4>
+  <p class="artifact"><span class="pin">▸</span> Post 3 — base vs instruct on the same prompt, side by side (the most shareable artifact).</p>
+  <div class="risk"><strong>Risk:</strong> machine-translated instructions yield stilted "translationese" Odia. <strong>Mitigation:</strong> accept it and name it in the post — honest beats polished.</div>
+</div>
+
+<div class="phase" id="p3">
+  <h3><span class="ph">Phase 3</span> Ship it — the community release</h3>
+  <p class="goal">Goal — anyone on the internet can download, run, and fine-tune it, with the author's name on it.</p>
+  <h4>What gets built</h4>
+  <ul>
+    <li>Evaluation: held-out perplexity + ~30 hand-graded prompts (an honest report card, not a leaderboard).</li>
+    <li>Licensing: permissive model license (Apache-2.0 / MIT) applied to weights; corpus license provenance documented (Wikipedia CC-BY-SA, Sangraha terms).</li>
+    <li>Model card + published tokenizer: HF model card (training data, config, intended use, limitations) and the tokenizer released as a separate loadable artifact so users can tokenize their own Odia data.</li>
+    <li>Inference: KV cache added to <span class="mono">generate()</span>; GGUF + Q4 quantization for laptop-local running.</li>
+    <li>Demo: Gradio app on a free HuggingFace Space — public link, no login, no standing cost.</li>
+    <li>Portfolio: README with architecture diagram and curves, project page on jyotiranjan.dev.</li>
+  </ul>
+  <h4>Key components / libraries</h4>
+  <p class="sub">Libraries: llama.cpp (GGUF/Q4), Gradio, HF Spaces, HF Hub (model card + weights). From scratch: KV-cache in the inference loop.</p>
+  <h4>Exit criteria</h4>
+  <ul class="exit">
+    <li>Weights + tokenizer public on HF Hub, openly licensed, with a model card and a copy-paste load example.</li>
+    <li>A stranger can open the Space link and type Odia into it.</li>
+    <li>Quantized model runs locally on the MacBook.</li>
+    <li>Project page live on jyotiranjan.dev with repo + weights + demo links.</li>
+  </ul>
+  <h4>Public artifact</h4>
+  <p class="artifact"><span class="pin">▸</span> Post 4 — the launch: demo link + repo + openly licensed weights + an honest list of what it can't do, and an invitation to fine-tune it.</p>
+  <div class="risk"><strong>Risk:</strong> HF Space CPU too slow for a good first impression. <strong>Mitigation:</strong> Q4 quant + short max-tokens default; the 100M model runs acceptably on CPU.</div>
+</div>
+
+<div class="phase" id="p4">
+  <h3><span class="ph">Phase 4</span> Optional — only if momentum survives</h3>
+  <p class="goal">Goal — deepen the project, but do not plan the contents now.</p>
+  <h4>What gets built</h4>
+  <ul>
+    <li>DPO alignment (implement the loss from scratch, align with TRL).</li>
+    <li>Seed fine-tune — a domain LoRA (e.g. Odia news summarization) published to <em>demonstrate</em> the base model is a usable starting point and lower the barrier for community fine-tuning.</li>
+    <li>Context-length extension; a distilled ~30M laptop model.</li>
+  </ul>
+  <h4>Exit criteria</h4>
+  <ul class="exit"><li>Each sub-item, if attempted, ends in its own post.</li></ul>
+  <div class="risk"><strong>Risk:</strong> planning Phase 4 while Phase 1 is unbuilt is the known failure mode. <strong>Mitigation:</strong> this phase stays undefined until Phase 3 ships.</div>
+</div>
+
+<!-- 6 -->
+<h2 class="sec" id="s6"><span class="n">6.</span> Governing Rules</h2>
+<ul>
+  <li><strong>Ship public at every phase boundary.</strong> Not "when it's good" — when it's done. Public work-in-progress is the accountability mechanism, and it's free.</li>
+  <li><strong>Ship broken over not shipping.</strong> If a phase stalls beyond two working sessions, publish it broken with a post explaining why. A published failure is portfolio material; an unpublished success is not.</li>
+  <li><strong>Freeze the config.</strong> §3.2 is locked for v1. Architecture changes are Phase 4 scope.</li>
+  <li><strong>Honest positioning.</strong> Every public artifact states what the model cannot do. The value is openness and from-scratch depth, not benchmark rank.</li>
+</ul>
+
+<!-- 7 -->
+<h2 class="sec" id="s7"><span class="n">7.</span> Open Questions &amp; Assumptions</h2>
+<h3>7.1 Assumptions</h3>
+<ul>
+  <li>Public Odia corpora (Wikipedia + Sangraha verified) yield enough tokens (~50M+) after dedup for a coherent 100M base model — to be verified in Phase 1 before GPU spend.</li>
+  <li>A single rented A100 completes pretraining at this scale in single-digit GPU hours.</li>
+  <li>A Q4-quantized 100M model serves acceptably on free HF Space CPU.</li>
+  <li>Corpus licenses (Wikipedia CC-BY-SA, Sangraha terms) permit releasing a derived model under a permissive license — to be confirmed against each source's terms before release.</li>
+</ul>
+<h3>7.2 Open questions</h3>
+<ul>
+  <li>Instruction data source for Phase 2 — translate existing sets, synthesize with a frontier model, or a mix? Decided at Phase 2 start based on quality trials.</li>
+  <li>Exact token count of the deduplicated corpus — drives the final parameter count (50M vs 100M).</li>
+</ul>
+
+<footer>OdiaSLM · Product Requirements Document · Draft v1.0 · Jyoti Ranjan Panda · personal / portfolio project</footer>
+
+</div>
+</main>
+</div>
+
+<button class="printbtn" onclick="window.print()">⎙ Print / PDF</button>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var map = links.map(function(a){ return {a:a, el:document.querySelector(a.getAttribute('href'))}; })
+                 .filter(function(m){ return m.el; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = '#' + e.target.id;
+        map.forEach(function(m){ m.a.classList.toggle('active', m.a.getAttribute('href')===id); });
+      }
+    });
+  }, {rootMargin:'-10% 0px -80% 0px', threshold:0});
+  map.forEach(function(m){ obs.observe(m.el); });
+})();
+</script>
+</body>
+</html>

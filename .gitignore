@@ -1,0 +1,21 @@
+# Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Never commit corpora or checkpoints (CLAUDE.md git discipline).
+data/*
+!data/.gitkeep
+*.pt
+*.bin
+*.safetensors
+*.gguf
+checkpoints/
+
+# Secrets and run dirs
+.env
+wandb/
+
+# macOS
+.DS_Store
